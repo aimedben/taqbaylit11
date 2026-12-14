@@ -1,0 +1,6 @@
+{
+  "name": "Taqbaylit AI",
+  "description": "Plateforme SaaS de génération et de comparaison Text-to-Speech exclusivement dédiée à la langue kabyle (Taqbaylit) intégrant OmniVoice, Matoub, MMS et Phonnex.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

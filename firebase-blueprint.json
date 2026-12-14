@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account metadata for Taqbaylit AI.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 256 },
+        "displayName": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Global platform configuration, model settings, speaker defaults, and UI preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "defaultModel": { "type": "string", "enum": ["omnivoice", "matoub", "mms", "phonnex"] },
+        "singleGenModel": { "type": "string", "enum": ["omnivoice", "matoub", "mms", "phonnex"] },
+        "demoPreviewEnabled": { "type": "boolean" },
+        "maxTextLength": { "type": "number" },
+        "concurrentGenerations": { "type": "number" },
+        "defaultFormat": { "type": "string", "enum": ["wav", "mp3", "ogg"] },
+        "autoSave": { "type": "boolean" },
+        "uiPreferences": { "type": "object" },
+        "speakerPreferences": { "type": "object" },
+        "modelConfigs": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "defaultModel", "updatedAt"]
+    },
+    "VoiceProfile": {
+      "title": "VoiceProfile",
+      "description": "Custom saved TTS generation profile compatible with a specific Kabyle model.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "modelId": { "type": "string", "enum": ["omnivoice", "matoub", "mms", "phonnex"] },
+        "gender": { "type": "string", "enum": ["male", "female", "unspecified"] },
+        "voiceId": { "type": "string", "maxLength": 80 },
+        "vocalParams": { "type": "object" },
+        "technicalParams": { "type": "object" },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "modelId", "createdAt", "updatedAt"]
+    },
+    "GenerationRecord": {
+      "title": "GenerationRecord",
+      "description": "Metadata and parameters for a Kabyle TTS generation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 5000 },
+        "language": { "type": "string", "enum": ["kab"] },
+        "modelId": { "type": "string", "enum": ["omnivoice", "matoub", "mms", "phonnex"] },
+        "modelVersion": { "type": "string", "maxLength": 64 },
+        "requestedGender": { "type": "string", "enum": ["male", "female", "unspecified"] },
+        "voiceId": { "type": "string", "maxLength": 80 },
+        "voiceLabel": { "type": "string", "maxLength": 120 },
+        "params": { "type": "object" },
+        "generationTimeMs": { "type": "number" },
+        "audioDurationSec": { "type": "number" },
+        "audioFormat": { "type": "string", "enum": ["wav", "mp3", "ogg"] },
+        "sampleRate": { "type": "number" },
+        "isDemo": { "type": "boolean" },
+        "comparisonGroupId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "text", "language", "modelId", "generationTimeMs", "audioDurationSec", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile document."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "User settings and per-model preferences."
+    },
+    "/users/{userId}/profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/VoiceProfile" },
+      "description": "Custom voice profiles per user."
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/GenerationRecord" },
+      "description": "User Kabyle TTS generation history."
+    }
+  }
+}
